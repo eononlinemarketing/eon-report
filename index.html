@@ -132,14 +132,16 @@ const lgName=l=>LG[l]||String(l||'').toUpperCase();
 const st={brand:'all',plat:'all',lang:'all',day:'all',q:''};
 let rows=[],view=[];
 
+const KST=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+function kst(d){const o={};for(const x of KST.formatToParts(d))o[x.type]=x.value;return o}
 function fmt(iso){const d=new Date(iso);if(isNaN(d))return esc(iso||'');
- const p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`}
+ const o=kst(d);return `${o.year}.${o.month}.${o.day} ${o.hour}:${o.minute}`}
 
 const WD=['일','월','화','수','목','금','토'];
-function dayKey(iso){const d=new Date(iso);if(isNaN(d))return '날짜 없음';const p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`}
-function dayLabel(k){const m=/^(\d+)-(\d+)-(\d+)$/.exec(k);if(!m)return k;const d=new Date(+m[1],m[2]-1,+m[3]);
- const t=new Date();const today=new Date(t.getFullYear(),t.getMonth(),t.getDate());const diff=Math.round((today-d)/864e5);
- const rel=diff===0?' · 오늘':diff===1?' · 어제':'';return `${m[1]}년 ${+m[2]}월 ${+m[3]}일 (${WD[d.getDay()]})${rel}`}
+function dayKey(iso){const d=new Date(iso);if(isNaN(d))return '날짜 없음';const o=kst(d);return `${o.year}-${o.month}-${o.day}`}
+function dayLabel(k){const m=/^(\d+)-(\d+)-(\d+)$/.exec(k);if(!m)return k;const d=Date.UTC(+m[1],m[2]-1,+m[3]);
+ const t=kst(new Date());const today=Date.UTC(+t.year,t.month-1,+t.day);const diff=Math.round((today-d)/864e5);
+ const rel=diff===0?' · 오늘':diff===1?' · 어제':'';return `${m[1]}년 ${+m[2]}월 ${+m[3]}일 (${WD[new Date(d).getUTCDay()]})${rel}`}
 function ago(iso){const d=new Date(iso);if(isNaN(d))return '';const s=(Date.now()-d)/1000;
  if(s<60)return '방금 전';if(s<3600)return Math.floor(s/60)+'분 전';if(s<86400)return Math.floor(s/3600)+'시간 전';return Math.floor(s/86400)+'일 전'}
 function chips(el,key,opts){
@@ -236,8 +238,8 @@ async function load(){
    .sort((a,b)=>String(b.postedAt||'').localeCompare(String(a.postedAt||'')));
   const s=JSON.stringify(list);
   msg.hidden=true;sync.classList.remove('off');
-  const p=n=>String(n).padStart(2,'0'),d=new Date();
-  sync.textContent=`1분마다 자동 갱신 · ${p(d.getHours())}:${p(d.getMinutes())} 확인`;
+  const o=kst(new Date());
+  sync.textContent=`1분마다 자동 갱신 · ${o.hour}:${o.minute} 확인 (한국 시간)`;
   if(s!==sig){sig=s;rows=list;render()}
  }catch(e){
   sync.classList.add('off');sync.textContent='불러오기 실패';
