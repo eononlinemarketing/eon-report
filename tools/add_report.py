@@ -4,7 +4,7 @@
   python tools/add_report.py --report 보고.json --images 1.png 2.png ... [--screenshots 캡처.png ...]
 
 보고.json 형식 (images / screenshots 는 적지 않는다. 이 스크립트가 채운다):
-  {"brand": "boosting|trip", "lang": "ko|en|taglish|...", "postedAt": "2026-12-04T11:30:00+09:00",
+  {"brand": "boosting|trip|marketing", "lang": "ko|en|taglish|...", "postedAt": "2026-12-04T11:30:00+09:00",
    "title": "...", "platforms": [{"name": "Instagram", "account": "@...", "url": "https://...", "comment": "..."}],
    "size": "1080×1350", "caption": "...", "tags": "...", "note": "없음"}
 
@@ -42,8 +42,8 @@ def png_size(p: pathlib.Path):
 
 def make_id(r: dict) -> str:
     brand = r.get("brand")
-    if brand not in ("boosting", "trip"):
-        raise SystemExit('brand 는 "boosting" 또는 "trip" 이어야 합니다.')
+    if brand not in ("boosting", "trip", "marketing"):
+        raise SystemExit('brand 는 "boosting", "trip", "marketing" 중 하나여야 합니다.')
     lang = str(r.get("lang", "")).strip().lower()
     if not re.fullmatch(r"[a-z]{2,10}", lang):
         raise SystemExit('lang 은 "ko", "en", "taglish" 같은 영문 소문자여야 합니다.')

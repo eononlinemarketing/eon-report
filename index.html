@@ -16,7 +16,7 @@
 :root{color-scheme:light dark;
  --bg:light-dark(#f5f7fa,#0a0a1a);--card:light-dark(#ffffff,#14142a);--ink:light-dark(#0e1526,#f1f2fa);
  --mute:light-dark(#64748b,#a5a8c6);--line:light-dark(#e2e8f0,#26264a);--soft:light-dark(#f1f4f9,#1b1b36);
- --boost:light-dark(#5b4cf0,#8b7bff);--trip:light-dark(#2563eb,#5b9bff);--sky:#3ab4f5}
+ --boost:light-dark(#5b4cf0,#8b7bff);--trip:light-dark(#2563eb,#5b9bff);--mkt:light-dark(#0891b2,#38c8e8);--sky:#3ab4f5}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow-x:clip}
@@ -33,7 +33,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR"
 .head{padding-block:clamp(28px,4vw,48px) 20px}
 h1{font-size:clamp(30px,4.4vw,42px);line-height:1.1;margin:0 0 8px;font-weight:900;letter-spacing:-.035em;text-wrap:balance}
 .sub{color:var(--mute);margin:0;font-size:16px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:6px}
 .stat b{font-size:clamp(24px,3.4vw,30px);line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
 .stat>span{color:var(--mute);font-size:14px}
@@ -42,6 +42,8 @@ h1{font-size:clamp(30px,4.4vw,42px);line-height:1.1;margin:0 0 8px;font-weight:9
 .wm.b i{font-style:italic;font-weight:900}
 .wm.t .d{width:9px;height:9px;border-radius:50%;background:var(--sky)}
 .wm.t em{font-style:normal;color:var(--trip)}
+.wm.m .s{width:9px;height:9px;border-radius:2px;background:var(--mkt)}
+.wm.m em{font-style:normal;color:var(--mkt)}
 .filters{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding-block:8px 18px;border-bottom:1px solid var(--line);margin-bottom:20px}
 .seg{display:inline-flex;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
 .chip{font:inherit;font-size:14px;font-weight:500;min-height:38px;padding:0 14px;border-radius:9px;border:0;background:transparent;color:var(--mute);cursor:pointer}
@@ -56,6 +58,7 @@ input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:0 14px;bo
 .rep{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;position:relative;overflow:hidden}
 .rep::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--trip)}
 .rep.boosting::before{background:var(--boost)}
+.rep.marketing::before{background:var(--mkt)}
 .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px;background:var(--soft);scrollbar-width:none;border:1px solid var(--line)}
 .strip::-webkit-scrollbar{display:none}
 .strip img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;cursor:zoom-in;display:block}
@@ -72,7 +75,7 @@ input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:0 14px;bo
 .ph{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
 .ph strong{font-size:15px}.ph span{color:var(--mute);font-size:14px}
 .ph a{margin-left:auto;color:var(--trip);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
-.boosting .ph a{color:var(--boost)}.ph a:hover{text-decoration:underline}
+.boosting .ph a{color:var(--boost)}.marketing .ph a{color:var(--mkt)}.ph a:hover{text-decoration:underline}
 .cm{margin:6px 0 0;font-size:14px;color:var(--ink);background:var(--soft);border-radius:8px;padding:7px 10px}
 .cm::before{content:"댓글  ";font-weight:700;color:var(--mute);white-space:pre}
 dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px 14px;margin:0;font-size:15px}
@@ -87,7 +90,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 #box.on{display:grid}#box img{max-width:100%;max-height:92vh;border-radius:10px}
 #box button{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;font-size:18px;cursor:pointer;background:#fff;color:#0e1526}
 @media(max-width:760px){.rep{grid-template-columns:minmax(0,1fr);gap:18px}.gal{max-width:360px}}
-@media(max-width:600px){.stats{gap:8px}.stat{padding:12px}dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:8px}.logo small{display:none}input[type=search]{margin-left:0;max-width:none}}
+@media(max-width:600px){.stats{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:12px}dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:8px}.logo small{display:none}input[type=search]{margin-left:0;max-width:none}}
 @media(prefers-reduced-motion:no-preference){.rep{animation:in .3s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 </style>
 </head>
@@ -98,11 +101,12 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 </div></header>
 <section class="wrap head">
  <h1>SNS 게시 보고</h1>
- <p class="sub">eOn Boosting·eOn Trip 업로드가 끝날 때마다 각 담당 세션이 이곳에 보고를 남깁니다. 최신 보고가 맨 위에 있습니다.</p>
+ <p class="sub">eOn Boosting·eOn Trip·eOn Marketing 업로드가 끝날 때마다 각 담당 세션이 이곳에 보고를 남깁니다. 최신 보고가 맨 위에 있습니다.</p>
  <div class="stats">
   <div class="stat"><b id="sAll">–</b><span>전체 보고</span></div>
   <div class="stat"><span class="wm b"><span class="t">e</span><span><i>eOn</i> Boosting</span></span><b id="sBoost" style="color:var(--boost)">–</b></div>
   <div class="stat"><span class="wm t"><span class="d"></span><span>eOn <em>Trip</em></span></span><b id="sTrip" style="color:var(--trip)">–</b></div>
+  <div class="stat"><span class="wm m"><span class="s"></span><span>eOn <em>Marketing</em></span></span><b id="sMkt" style="color:var(--mkt)">–</b></div>
  </div>
 </section>
 <nav class="wrap filters" aria-label="필터">
@@ -124,8 +128,8 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>/^https:\/\//.test(String(u||''))?String(u):'';
 const blob=p=>/^reports\/img\/[A-Za-z0-9_.\/-]+$/.test(String(p||''))&&!String(p).includes('..')?String(p):'';
-const BR={boosting:'eOn Boosting',trip:'eOn Trip'};
-const MARK={boosting:'<span class="wm b"><span class="t">e</span><span><i>eOn</i> Boosting</span></span>',trip:'<span class="wm t"><span class="d"></span><span>eOn <em>Trip</em></span></span>'};
+const BR={boosting:'eOn Boosting',trip:'eOn Trip',marketing:'eOn Marketing'};
+const MARK={boosting:'<span class="wm b"><span class="t">e</span><span><i>eOn</i> Boosting</span></span>',trip:'<span class="wm t"><span class="d"></span><span>eOn <em>Trip</em></span></span>',marketing:'<span class="wm m"><span class="s"></span><span>eOn <em>Marketing</em></span></span>'};
 const LG={ko:'한국어',en:'영어',taglish:'따글리시',ja:'일본어',zh:'중국어',vi:'베트남어',th:'태국어'};
 const lgName=l=>LG[l]||String(l||'').toUpperCase();
 const st={brand:'all',plat:'all',lang:'all',day:'all',q:''};
@@ -150,7 +154,7 @@ function chips(el,key,opts){
 function filters(){
  const plats=[...new Set(rows.flatMap(r=>(r.platforms||[]).map(p=>p.name)).filter(Boolean))];
  const langs=[...new Set(rows.map(r=>r.lang).filter(Boolean))];
- chips($('#fBrand'),'brand',[['all','전체'],['boosting','Boosting'],['trip','Trip']]);
+ chips($('#fBrand'),'brand',[['all','전체'],['boosting','Boosting'],['trip','Trip'],['marketing','Marketing']]);
  chips($('#fPlat'),'plat',[['all','모든 플랫폼'],...plats.map(p=>[p,p])]);
  chips($('#fLang'),'lang',[['all','모든 언어'],...langs.map(l=>[l,lgName(l)])]);
  const days=[...new Set(rows.map(r=>dayKey(r.postedAt)))];
@@ -171,7 +175,7 @@ function card(r,i){
  const imgs=(r.images||[]).map(blob).filter(Boolean);
  const shots=(r.screenshots||[]).map(blob).filter(Boolean);
  const ps=r.platforms||[];
- const brand=r.brand==='boosting'?'boosting':'trip';
+ const brand=BR[r.brand]?r.brand:'trip';
  return `<article class="rep ${brand}" data-i="${i}">
  <div class="gal">${imgs.length?`<div class="strip" tabindex="0" aria-label="게시 이미지">${imgs.map((u,k)=>`<img src="${u}" alt="게시 이미지 ${k+1}" loading="lazy">`).join('')}</div>
   <div class="nav"><button type="button" data-d="-1" aria-label="이전 이미지">‹</button><span class="pos">1 / ${imgs.length}</span><button type="button" data-d="1" aria-label="다음 이미지">›</button></div>`
@@ -195,11 +199,12 @@ function render(){
  $('#sAll').textContent=rows.length;
  $('#sBoost').textContent=rows.filter(r=>r.brand==='boosting').length;
  $('#sTrip').textContent=rows.filter(r=>r.brand==='trip').length;
+ $('#sMkt').textContent=rows.filter(r=>r.brand==='marketing').length;
  if(!view.length){$('#feed').innerHTML=`<div class="empty">${rows.length?'조건에 맞는 보고가 없습니다.':'아직 보고가 없습니다. 업로드가 끝나면 담당 세션이 이곳에 보고를 남깁니다.'}</div>`;return}
  let html='',cur=null;
  view.forEach((r,i)=>{const k=dayKey(r.postedAt);
   if(k!==cur){cur=k;const n=view.filter(x=>dayKey(x.postedAt)===k);
-   html+=`<h3 class="day"><span>${esc(dayLabel(k))}</span><small>${n.length}건 · Boosting ${n.filter(x=>x.brand==='boosting').length} · Trip ${n.filter(x=>x.brand==='trip').length}</small></h3>`}
+   html+=`<h3 class="day"><span>${esc(dayLabel(k))}</span><small>${n.length}건 · Boosting ${n.filter(x=>x.brand==='boosting').length} · Trip ${n.filter(x=>x.brand==='trip').length} · Marketing ${n.filter(x=>x.brand==='marketing').length}</small></h3>`}
   html+=card(r,i)});
  $('#feed').innerHTML=html;
 }
